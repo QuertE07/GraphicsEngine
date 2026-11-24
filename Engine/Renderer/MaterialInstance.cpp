@@ -122,6 +122,7 @@ namespace gl
 		ImGui::ColorEdit3("Specular Color", glm::value_ptr(m_data.specularColor));
 		ImGui::SliderFloat("Smoothness", &m_data.shininess, 2, 256);
 		ImGui::ColorEdit3("Emissive Color", glm::value_ptr(m_data.emissiveColor));
+		ImGui::SliderFloat("Normal Strength", &m_data.normalStrength, 0, 10);
 		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling), 0.1f);
 		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset), 0.1f);
 		ImGui::NewLine();

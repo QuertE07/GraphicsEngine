@@ -12,7 +12,7 @@ struct Material
     float3 specularColor;
     float smoothness;
     float3 emissiveColor;
-    float padding;
+    float normalStrength;
     float2 tiling;
     float2 offset;
 };
