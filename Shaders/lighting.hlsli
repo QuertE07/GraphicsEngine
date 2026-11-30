@@ -4,15 +4,17 @@
 #define LIGHT_POINT 1
 #define LIGHT_SPOT 2
 
-static const uint MAX_LIGHTS = 8;
+#define MAX_LIGHTS 8
 
 struct Material
 {
-    float4 color;
+    float4 baseColor;
+    float3 specularColor;
+    float smoothness;
+    float3 emissiveColor;
+    float normalStrength;
     float2 tiling;
     float2 offset;
-    float smoothness;
-    float3 padding;
 };
 
 struct Light
@@ -26,6 +28,13 @@ struct Light
     float innerCutoff;
     float outerCutoff;
     float2 padding;
+};
+
+struct Lights
+{
+    Light lights[MAX_LIGHTS];
+    float3 ambient;
+    uint count;
 };
 
 float calculateAttenuation(float distance, float range)

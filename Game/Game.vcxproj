@@ -219,9 +219,10 @@
     <None Include="..\build\Assets\materials\lava.instance.json" />
     <None Include="..\build\Assets\materials\meg.instance.json" />
     <None Include="..\build\Assets\materials\multi.material.json" />
+    <None Include="..\build\Assets\materials\ogre.instance.json" />
+    <None Include="..\build\Assets\materials\phong-normal.material.json" />
     <None Include="..\build\Assets\materials\phong.material.json" />
     <None Include="..\build\Assets\materials\vase.instance.json" />
-    <None Include="..\build\Assets\scenes\scene-helmet.json" />
     <None Include="..\build\Assets\scenes\scene.json" />
     <None Include="..\Shaders\lighting.hlsli" />
     <None Include="..\Shaders\uniforms.hlsli" />
@@ -238,6 +239,11 @@
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="..\Shaders\multi.frag.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="..\Shaders\phong-normal.frag.hlsl">
       <FileType>Document</FileType>
     </CustomBuild>
   </ItemGroup>

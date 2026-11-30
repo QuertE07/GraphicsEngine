@@ -19,6 +19,11 @@ namespace gl
 
 		glm::vec2 GetSize() const { return { m_width, m_height }; }
 
+		SDL_GPUTexture* GetGPUTexture() const { return m_gpuTexture; }
+		SDL_GPUSampler* GetGPUSampler() const { return m_gpuSampler; }
+
+		void UpdateGui() override;
+
 		friend class Renderer;
 
 	private:

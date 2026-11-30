@@ -45,6 +45,9 @@
     <CustomBuild Include="..\Shaders\multi.frag.hlsl">
       <Filter>Assets\Shaders</Filter>
     </CustomBuild>
+    <CustomBuild Include="..\Shaders\phong-normal.frag.hlsl">
+      <Filter>Assets\Shaders</Filter>
+    </CustomBuild>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Shaders\lighting.hlsli">
@@ -86,8 +89,11 @@
     <None Include="..\build\Assets\materials\lava.instance.json">
       <Filter>Assets\Materials</Filter>
     </None>
-    <None Include="..\build\Assets\scenes\scene-helmet.json">
-      <Filter>Assets\Scenes</Filter>
+    <None Include="..\build\Assets\materials\phong-normal.material.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\materials\ogre.instance.json">
+      <Filter>Assets\Materials</Filter>
     </None>
   </ItemGroup>
 </Project>
