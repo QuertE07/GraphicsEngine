@@ -1,0 +1,83 @@
+{
+  "ambient": [ 0.4, 0.4, 0.3 ],
+  "actors": [
+    {
+      "name": "Camera",
+      "type": "Actor",
+      "tag": "Camera",
+      "active": true,
+      "transform": {
+        "pos": [ 0, 0, 5 ],
+        "rot": [ 0, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "CameraComponent",
+          "fov": 70,
+          "near_plane": 0.001,
+          "far_plane": 5000
+        },
+        {
+          "type": "ControllerComponent",
+          "speed": 3,
+          "sensitivity": 0.6
+        }
+      ]
+    },
+    {
+      "name": "DirLight",
+      "type": "Actor",
+      "tag": "Light",
+      "transform": {
+        "rot": [ -60, 30, 0 ]
+      },
+      "components": [
+        {
+          "type": "LightComponent",
+          "light_type": "directional",
+          "color": [ 1, 1, 1 ],
+          "intensity": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Skybox",
+      "type": "Actor",
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/cube.obj",
+          "materials": [ "materials/skybox.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "ReflectOgre",
+      "type": "Actor",
+      "transform": {
+        "pos": [ -1, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/ogre.obj",
+          "materials": [ "materials/reflection.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "RefractOgre",
+      "type": "Actor",
+      "transform": {
+        "pos": [ 1, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/ogre.obj",
+          "materials": [ "materials/refraction.instance.json" ]
+        }
+      ]
+    }
+  ]
+}

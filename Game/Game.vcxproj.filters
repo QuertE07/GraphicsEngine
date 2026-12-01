@@ -48,6 +48,18 @@
     <CustomBuild Include="..\Shaders\phong-normal.frag.hlsl">
       <Filter>Assets\Shaders</Filter>
     </CustomBuild>
+    <CustomBuild Include="..\Shaders\refraction.vert.hlsl">
+      <Filter>Assets\Shaders</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\Shaders\reflection.vert.hlsl">
+      <Filter>Assets\Shaders</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\Shaders\cubemap.frag.hlsl">
+      <Filter>Assets\Shaders</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\Shaders\skybox.vert.hlsl">
+      <Filter>Assets\Shaders</Filter>
+    </CustomBuild>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Shaders\lighting.hlsli">
@@ -93,6 +105,36 @@
       <Filter>Assets\Materials</Filter>
     </None>
     <None Include="..\build\Assets\materials\ogre.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\materials\skybox.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\materials\skybox.material.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\materials\reflection.material.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\materials\reflection.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\scenes\scene-helmet.json">
+      <Filter>Assets\Scenes</Filter>
+    </None>
+    <None Include="..\build\Assets\materials\refraction.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\materials\refraction.material.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\materials\phong-default.material.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\scenes\scene-skybox.json">
+      <Filter>Assets\Scenes</Filter>
+    </None>
+    <None Include="..\build\Assets\textures\skybox\cubemap.json">
       <Filter>Assets\Materials</Filter>
     </None>
   </ItemGroup>

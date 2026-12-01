@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-#define DEFAULT_MATERIAL "materials/phong.material.json"
+#define DEFAULT_MATERIAL "materials/phong-default.material.json"
 
 // forward declare assimp types so the header doesn't pull in assimp
 struct aiNode;

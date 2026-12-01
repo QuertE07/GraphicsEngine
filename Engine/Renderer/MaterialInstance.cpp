@@ -86,9 +86,10 @@ namespace gl
 		// empty slots fall back to a default texture so the shader can always sample
 		std::vector<SDL_GPUTextureSamplerBinding> bindings;
 		bindings.reserve(m_textures.size());
-		for (const auto& texture : m_textures)
+		for (size_t slot = 0; slot < m_textures.size(); slot++)
 		{
-			const Texture& source = texture ? *texture : *m_material->GetDefaultTexture();
+			auto texture = m_textures[slot];
+			const Texture& source = texture ? *texture : *m_material->GetDefaultTexture(slot);
 			bindings.push_back({ source.GetGPUTexture(), source.GetGPUSampler() });
 		}
 
@@ -125,6 +126,7 @@ namespace gl
 		ImGui::SliderFloat("Normal Strength", &m_data.normalStrength, 0, 10);
 		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling), 0.1f);
 		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset), 0.1f);
+		ImGui::SliderFloat("IOR", &m_data.params[0], 1, 3);
 		ImGui::NewLine();
 
 		ImGui::TextColored(ImVec4{ 0, 1, 0, 1 }, "Textures");

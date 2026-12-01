@@ -17,6 +17,7 @@ namespace gl
 		float normalStrength{ 1.0f };
 		glm::vec2 tiling{ 1.0f };
 		glm::vec2 offset{ 0.0f };
+		glm::vec4 params{ 1.0f };
 	};
 
 	class Material : public Resource
@@ -30,7 +31,8 @@ namespace gl
 		int GetTextureSlot(const std::string& name) const;
 
 		const Pipeline& GetPipeline() const { return m_pipeline; }
-		const res_t<Texture>& GetDefaultTexture() const { return m_defaultTexture; }
+		const res_t<Texture>& GetDefaultTexture(size_t slot) const { return m_defaultTextures.at(slot); }
+		const std::vector<res_t<Texture>>& GetDefaultTextures() const { return m_defaultTextures; }
 
 		void UpdateGui() override;
 
@@ -41,6 +43,6 @@ namespace gl
 
 		MaterialData m_defaults;
 		std::vector<std::string> m_textureSlots;
-		res_t<Texture> m_defaultTexture;
+		std::vector<res_t<Texture>> m_defaultTextures;
 	};
 }
