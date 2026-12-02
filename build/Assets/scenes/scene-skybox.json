@@ -2,7 +2,7 @@
   "ambient": [ 0.4, 0.4, 0.3 ],
   "actors": [
     {
-      "name": "Camera",
+      "name": "CameraA",
       "type": "Actor",
       "tag": "Camera",
       "active": true,
@@ -21,6 +21,24 @@
           "type": "ControllerComponent",
           "speed": 3,
           "sensitivity": 0.6
+        }
+      ]
+    },
+    {
+      "name": "CameraB",
+      "type": "Actor",
+      "tag": "Camera",
+      "active": false,
+      "transform": {
+        "pos": [ 0, 3, 5 ],
+        "rot": [ -35, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "CameraComponent",
+          "fov": 70,
+          "near_plane": 0.001,
+          "far_plane": 5000
         }
       ]
     },
@@ -52,10 +70,38 @@
       ]
     },
     {
+      "name": "Cube",
+      "type": "Actor",
+      "transform": {
+        "pos": [ 0, 1.5, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/Cube.obj",
+          "materials": [ "materials/ogre.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Ogre",
+      "type": "Actor",
+      "transform": {
+        "pos": [ 0, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/ogre.obj",
+          "materials": [ "materials/ogre.instance.json" ]
+        }
+      ]
+    },
+    {
       "name": "ReflectOgre",
       "type": "Actor",
       "transform": {
-        "pos": [ -1, 0, 0 ]
+        "pos": [ -1.5, 0, 0 ]
       },
       "components": [
         {
@@ -69,7 +115,7 @@
       "name": "RefractOgre",
       "type": "Actor",
       "transform": {
-        "pos": [ 1, 0, 0 ]
+        "pos": [ 1.5, 0, 0 ]
       },
       "components": [
         {

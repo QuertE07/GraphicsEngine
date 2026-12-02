@@ -1,11 +1,11 @@
 #include "uniforms.hlsli"
 
-Texture2D<float4> cubemap_texture : register(t0, FRAGMENT_TEXTURE_SPACE);
+TextureCube<float4> cubemap_texture : register(t0, FRAGMENT_TEXTURE_SPACE);
 SamplerState cubemap_sampler : register(s0, FRAGMENT_TEXTURE_SPACE);
 
 struct Input
 {
-    float2 texcoord : TEXCOORD0;
+    float3 texcoord : TEXCOORD0;
 };
 
 struct Output

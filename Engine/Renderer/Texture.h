@@ -9,6 +9,8 @@
 
 namespace gl
 {
+	class Renderer;
+
 	class Texture : public Resource
 	{
 	public:
@@ -20,9 +22,11 @@ namespace gl
 
 		~Texture();
 
-		bool Load(const std::string& filename, const class Renderer& renderer);
-		bool Load2D(const std::string& filename, const class Renderer& renderer);
-		bool LoadCubeMap(const std::string& filename, const class Renderer& renderer);
+		bool Create(uint32_t width, uint32_t height, SDL_GPUTextureFormat format, SDL_GPUTextureUsageFlags usage, const Renderer& renderer);
+
+		bool Load(const std::string& filename, const Renderer& renderer);
+		bool Load2D(const std::string& filename, const Renderer& renderer);
+		bool LoadCubeMap(const std::string& filename, const Renderer& renderer);
 
 		TextureType GetType() const { return m_type; }
 
