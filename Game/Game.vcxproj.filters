@@ -137,5 +137,8 @@
     <None Include="..\build\Assets\textures\skybox\cubemap.json">
       <Filter>Assets\Materials</Filter>
     </None>
+    <None Include="..\build\Assets\materials\rtt.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
   </ItemGroup>
 </Project>

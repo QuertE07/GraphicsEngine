@@ -227,6 +227,7 @@
     <None Include="..\build\Assets\materials\reflection.material.json" />
     <None Include="..\build\Assets\materials\refraction.instance.json" />
     <None Include="..\build\Assets\materials\refraction.material.json" />
+    <None Include="..\build\Assets\materials\rtt.instance.json" />
     <None Include="..\build\Assets\materials\skybox.instance.json" />
     <None Include="..\build\Assets\materials\skybox.material.json" />
     <None Include="..\build\Assets\materials\vase.instance.json" />

@@ -1,21 +1,6 @@
 #include "Engine.h"
-#include "Renderer/Shader.h"
-#include "Renderer/VertexBuffer.h"
-#include "Renderer/IndexBuffer.h"
-#include "Renderer/Pipeline.h"
-#include "Renderer/Uniforms.h"
-#include "Components/CameraComponent.h"
 
-#include <fmod.hpp>
-#include <map>
-#include <memory>
-#include <fstream>
-
-#define GLM_ENABLE_EXPERIMENTAL
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include "glm/gtx/euler_angles.hpp"
-#include "glm/gtx/transform.hpp"
+#define RTT
 
 using namespace gl;
 
@@ -34,6 +19,7 @@ int main()
         SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER,
         renderer
         );
+    Resources().AddResource("render_texture", colorTexture);
 
     auto depthTexture = std::make_shared<Texture>();
     depthTexture->Create(
@@ -89,14 +75,43 @@ int main()
         Engine::Get().GetEditor().Update(scene);
 
         // RENDER
-        renderer.BeginFrame();
+#ifndef RTT
+        if (renderer.BeginFrame())
+        {
+            renderer.BeginRenderPass();
 
-        scene.Draw(renderer);
+            scene.Draw(renderer);
 
-        renderer.EndRenderPass();
-        Engine::Get().GetEditor().Draw(renderer);
+            renderer.EndRenderPass();
+            Engine::Get().GetEditor().Draw(renderer);
 
-        renderer.EndFrame();
+            renderer.EndFrame();
+        }
+#else
+        if (renderer.BeginFrame())
+        {
+            // render to texture
+            scene.GetActorByName("CameraA")->SetActive(false);
+            scene.GetActorByName("CameraB")->SetActive(true);
+            scene.GetActorByName("Cube")->SetActive(false);
+
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            // render to screen
+            scene.GetActorByName("CameraA")->SetActive(true);
+            scene.GetActorByName("CameraB")->SetActive(false);
+            scene.GetActorByName("Cube")->SetActive(true);
+
+            renderer.BeginRenderPass();
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            Engine::Get().GetEditor().Draw(renderer);
+            renderer.EndFrame();
+        }
+#endif
     }
 
     Engine::Get().Shutdown();
