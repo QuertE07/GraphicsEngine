@@ -60,6 +60,12 @@
     <CustomBuild Include="..\Shaders\skybox.vert.hlsl">
       <Filter>Assets\Shaders</Filter>
     </CustomBuild>
+    <CustomBuild Include="..\Shaders\fullscreen.vert.hlsl">
+      <Filter>Assets\Shaders</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\Shaders\postprocess.frag.hlsl">
+      <Filter>Assets\Shaders</Filter>
+    </CustomBuild>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Shaders\lighting.hlsli">
@@ -138,6 +144,12 @@
       <Filter>Assets\Materials</Filter>
     </None>
     <None Include="..\build\Assets\materials\rtt.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\materials\postprocess.material.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\materials\postprocess.instance.json">
       <Filter>Assets\Materials</Filter>
     </None>
   </ItemGroup>

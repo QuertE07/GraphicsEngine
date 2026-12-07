@@ -55,6 +55,7 @@ namespace gl
 		JSON_READ_NAME(document, "emissive_color", m_data.emissiveColor);
 		JSON_READ_NAME(document, "tiling", m_data.tiling);
 		JSON_READ_NAME(document, "offset", m_data.offset);
+		JSON_READ_NAME(document, "params", m_data.params);
 
 		// textures by slot name: "textures": { "base_map": "textures/brick.png" }
 		if (JSON_HAS_NAME(document, "textures"))
@@ -127,6 +128,7 @@ namespace gl
 		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling), 0.1f);
 		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset), 0.1f);
 		ImGui::SliderFloat("IOR", &m_data.params[0], 1, 3);
+		ImGui::DragFloat("Brightness", &m_data.params[1], 0.1f, 0);
 		ImGui::NewLine();
 
 		ImGui::TextColored(ImVec4{ 0, 1, 0, 1 }, "Textures");

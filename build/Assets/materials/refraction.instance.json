@@ -1,6 +1,7 @@
 {
 	"type": "material_instance",
 	"material": "materials/refraction.material.json",
+	"params": [ 2, 0, 0, 0 ],
 	"tiling": [ 1, 1 ],
 	"textures": { "cube_map": "textures/skybox/cubemap.json" }
 }
