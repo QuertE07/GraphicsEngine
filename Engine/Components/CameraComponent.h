@@ -7,6 +7,12 @@ namespace gl
 	class CameraComponent : public Component
 	{
 	public:
+		enum class ProjectionType {
+			Perspective,
+			Orthographic
+		};
+
+	public:
 		CLASS_PROTOTYPE(CameraComponent)
 
 		void Start() override;
@@ -28,5 +34,8 @@ namespace gl
 		float m_nearPlane = 0.001f;
 		float m_farPlane = 300.0f;
 		float m_aspectRatio = 0.0f;
+		float m_size{ 5.0f };
+
+		ProjectionType m_projectionType = ProjectionType::Perspective;
 	};
 }
