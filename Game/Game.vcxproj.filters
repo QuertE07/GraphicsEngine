@@ -152,5 +152,8 @@
     <None Include="..\build\Assets\materials\postprocess.instance.json">
       <Filter>Assets\Materials</Filter>
     </None>
+    <None Include="..\Shaders\utils.hlsli">
+      <Filter>Assets\Shaders</Filter>
+    </None>
   </ItemGroup>
 </Project>

@@ -1,5 +1,6 @@
 {
 	"type": "material",
+	"material_type": "skybox",
 	"vertex_shader": "shaders/skybox.vert",
 	"fragment_shader": "shaders/cubemap.frag",
 	"textures": [ "cube_map" ],

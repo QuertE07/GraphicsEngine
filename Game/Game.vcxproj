@@ -239,6 +239,7 @@
     <None Include="..\build\Assets\textures\skybox\cubemap.json" />
     <None Include="..\Shaders\lighting.hlsli" />
     <None Include="..\Shaders\uniforms.hlsli" />
+    <None Include="..\Shaders\utils.hlsli" />
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="..\Shaders\phong.frag.hlsl">

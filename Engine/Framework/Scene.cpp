@@ -95,6 +95,8 @@ namespace gl
 	{
 		FrameUniform frameUniform{};
 
+		frameUniform.time = Engine::Get().GetTime().GetTime();
+
 		auto cameras = GetActorsByTag("Camera");
 		for (Actor* camera : cameras)
 		{

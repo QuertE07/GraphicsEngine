@@ -120,6 +120,11 @@ namespace gl
 
 	void MaterialInstance::UpdateGui()
 	{
+		//switch (m_material->GetMaterialType())
+		//	case MaterialType::Lit:
+		//		break;
+		//		case MaterialType::
+
 		ImGui::ColorEdit4("Base Color", glm::value_ptr(m_data.baseColor));
 		ImGui::ColorEdit3("Specular Color", glm::value_ptr(m_data.specularColor));
 		ImGui::SliderFloat("Smoothness", &m_data.shininess, 2, 256);
@@ -128,7 +133,16 @@ namespace gl
 		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling), 0.1f);
 		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset), 0.1f);
 		ImGui::SliderFloat("IOR", &m_data.params[0], 1, 3);
-		ImGui::DragFloat("Brightness", &m_data.params[1], 0.1f, 0);
+		ImGui::DragFloat("Param 1", &m_data.params[1], 0.1f, 0);
+
+		ImGui::CheckboxFlags("Grayscale", &m_data.iparams[0], (uint32_t)PostProcess::GRAYSCALE);
+		ImGui::CheckboxFlags("Invert", &m_data.iparams[0], (uint32_t)PostProcess::INVERT);
+		ImGui::CheckboxFlags("Tint", &m_data.iparams[0], (uint32_t)PostProcess::TINT);
+		ImGui::CheckboxFlags("Grain", &m_data.iparams[0], (uint32_t)PostProcess::GRAIN);
+		ImGui::CheckboxFlags("Scanline", &m_data.iparams[0], (uint32_t)PostProcess::SCANLINE);
+		ImGui::CheckboxFlags("Vignette", &m_data.iparams[0], (uint32_t)PostProcess::VIGNETTE);
+		ImGui::CheckboxFlags("Posterize", &m_data.iparams[0], (uint32_t)PostProcess::POSTERIZE);
+		ImGui::CheckboxFlags("Pixelate", &m_data.iparams[0], (uint32_t)PostProcess::PIXELATE);
 		ImGui::NewLine();
 
 		ImGui::TextColored(ImVec4{ 0, 1, 0, 1 }, "Textures");
