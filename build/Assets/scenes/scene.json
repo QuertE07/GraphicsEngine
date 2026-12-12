@@ -2,7 +2,7 @@
   "ambient": [ 0.05, 0.05, 0.2 ],
   "actors": [
     {
-      "name": "Camera",
+      "name": "CameraA",
       "type": "Actor",
       "tag": "Camera",
       "active": true,
@@ -25,6 +25,36 @@
       ]
     },
     {
+      "name": "CameraB",
+      "type": "Actor",
+      "tag": "Camera",
+      "active": false,
+      "transform": {
+        "pos": [ 4.4, 3.8, 1.8 ],
+        "rot": [ 0, 50, 0 ]
+      },
+      "components": [
+        {
+          "type": "CameraComponent",
+          "fov": 100,
+          "near_plane": 0.001,
+          "far_plane": 5000,
+          "aspect_ratio": 0.8
+        }
+      ]
+    },
+    {
+      "name": "Skybox",
+      "type": "Actor",
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/cube.obj",
+          "materials": [ "materials/skybox.instance.json" ]
+        }
+      ]
+    },
+    {
       "name": "DirLight",
       "type": "Actor",
       "tag": "Light",
@@ -37,6 +67,23 @@
           "light_type": "directional",
           "color": [ 0.2, 0.2, 0.3 ],
           "intensity": 0.6
+        }
+      ]
+    },
+    {
+      "name": "ChandelierLight",
+      "type": "Actor",
+      "tag": "Light",
+      "transform": {
+        "pos": [ 0, 5, -0.18 ]
+      },
+      "components": [
+        {
+          "type": "LightComponent",
+          "light_type": "point",
+          "color": [ 0.8, 0.7, 0.5 ],
+          "intensity": 1,
+          "range": 7
         }
       ]
     },
@@ -72,38 +119,6 @@
       ]
     },
     {
-      "name": "MatTest",
-      "type": "Actor",
-      "active": false,
-      "transform": {
-        "pos": [ 0, 0, 0 ],
-        "scale": [ 1, 1, 1 ]
-      },
-      "components": [
-        {
-          "type": "ModelComponent",
-          "model": "models/sphere.obj",
-          "materials": [ "materials/lava.instance.json" ]
-        }
-      ]
-    },
-    {
-      "name": "Ogre",
-      "type": "Actor",
-      "active": false,
-      "transform": {
-        "pos": [ 0, 0, 0 ],
-        "scale": [ 1, 1, 1 ]
-      },
-      "components": [
-        {
-          "type": "ModelComponent",
-          "model": "models/ogre.obj",
-          "materials": [ "materials/ogre.instance.json" ]
-        }
-      ]
-    },
-    {
       "name": "Chandelier",
       "type": "Actor",
       "transform": {
@@ -115,6 +130,38 @@
           "type": "ModelComponent",
           "model": "models/chandelier.obj",
           "materials": [ "materials/chandelier_light.instance.json", "materials/chandelier_base1.instance.json", "materials/chandelier_base2.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "MirrorA",
+      "type": "Actor",
+      "transform": {
+        "pos": [ 2.2, 0, -1.6 ],
+        "rot": [ 0, -30, 0 ],
+        "scale": [ 1.2, 1.2, 1.2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/mirror.obj",
+          "materials": [ "materials/reflection.instance.json", "materials/mirror-base.instance.json", "materials/mirror-holder.instance.json", "materials/mirror-frame.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "MirrorB",
+      "type": "Actor",
+      "transform": {
+        "pos": [ 3, 0, -0.6 ],
+        "rot": [ 0, -70, 0 ],
+        "scale": [ 1.2, 1.2, 1.2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/mirror.obj",
+          "materials": [ "materials/postprocess-rtt.instance.json", "materials/mirror-base.instance.json", "materials/mirror-holder.instance.json", "materials/mirror-frame.instance.json" ]
         }
       ]
     },
@@ -161,6 +208,22 @@
           "type": "ModelComponent",
           "model": "models/Vase.obj",
           "materials": [ "materials/vase.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "GlassVase",
+      "type": "Actor",
+      "transform": {
+        "pos": [ -2.15, 0, -1.7 ],
+        "rot": [ 0, 20, 0 ],
+        "scale": [ 0.01, 0.01, 0.01 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/Vase.obj",
+          "materials": [ "materials/refraction.instance.json" ]
         }
       ]
     }

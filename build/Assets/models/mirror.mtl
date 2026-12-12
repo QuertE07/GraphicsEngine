@@ -1,0 +1,42 @@
+# Blender 4.5.15 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl Material.001
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl Material.026
+Ns 96.078453
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+map_Kd -s 1 -1 1 C:/Users/qmillsap/Downloads/GameCube - Luigi's Mansion - Map Objects - Foyer Mirror/foyer_mirror_base.png
+
+newmtl Material.027
+Ns 96.078453
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+map_Kd C:/Users/qmillsap/Downloads/GameCube - Luigi's Mansion - Map Objects - Foyer Mirror/foyer_mirror_holder.png
+
+newmtl Material.028
+Ns 96.078453
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+map_Kd C:/Users/qmillsap/Downloads/GameCube - Luigi's Mansion - Map Objects - Foyer Mirror/foyer_mirror_frame.png

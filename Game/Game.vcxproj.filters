@@ -155,5 +155,20 @@
     <None Include="..\Shaders\utils.hlsli">
       <Filter>Assets\Shaders</Filter>
     </None>
+    <None Include="..\build\Assets\materials\mirror-frame.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\materials\mirror-holder.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\materials\mirror-base.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\materials\postprocess-rtt.material.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\build\Assets\materials\postprocess-rtt.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
   </ItemGroup>
 </Project>

@@ -1,6 +1,7 @@
 {
 	"type": "material_instance",
 	"material": "materials/phong.material.json",
+	"emissive_color": [ 0.8, 0.7, 0.3 ],
 	"tiling": [ 1, 1 ],
 	"textures": { "base_map": "textures/foyer_chandelier_light.png" }
 }

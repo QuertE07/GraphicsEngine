@@ -1,7 +1,7 @@
 #include "Engine.h"
 
-//#define RTT
-#define POST_PROCESS
+#define RTT
+//#define POST_PROCESS
 
 using namespace gl;
 
@@ -32,21 +32,21 @@ int main()
     );
 
     Scene scene;
-    scene.Load("scenes/scene-skybox.json");
+    scene.Load("scenes/scene.json");
 
-    //auto candle0 = Factory::Instance().Create<Actor>("CandlePrototype");
-    //candle0->SetPosition({ -2.54, 4.1, -5.1 });
-    //auto candle1 = Factory::Instance().Create<Actor>("CandlePrototype");
-    //candle1->SetPosition({ 2.52, 4.1, -5.1 });
-    //auto candle2 = Factory::Instance().Create<Actor>("CandlePrototype");
-    //candle2->SetPosition({ 3.95, 2.1, -2.53 });
-    //auto candle3 = Factory::Instance().Create<Actor>("CandlePrototype");
-    //candle3->SetPosition({ -3.82, 2.1, -2.53 });
+    auto candle0 = Factory::Instance().Create<Actor>("CandlePrototype");
+    candle0->SetPosition({ -2.54, 4.1, -5.1 });
+    auto candle1 = Factory::Instance().Create<Actor>("CandlePrototype");
+    candle1->SetPosition({ 2.52, 4.1, -5.1 });
+    auto candle2 = Factory::Instance().Create<Actor>("CandlePrototype");
+    candle2->SetPosition({ 3.95, 2.1, -2.53 });
+    auto candle3 = Factory::Instance().Create<Actor>("CandlePrototype");
+    candle3->SetPosition({ -3.82, 2.1, -2.53 });
 
-    //scene.AddActor(std::move(candle0));
-    //scene.AddActor(std::move(candle1));
-    //scene.AddActor(std::move(candle2));
-    //scene.AddActor(std::move(candle3));
+    scene.AddActor(std::move(candle0));
+    scene.AddActor(std::move(candle1));
+    scene.AddActor(std::move(candle2));
+    scene.AddActor(std::move(candle3));
 
     bool quit = false;
     while (!quit) {
@@ -82,7 +82,7 @@ int main()
             // render to texture
             scene.GetActorByName("CameraA")->SetActive(false);
             scene.GetActorByName("CameraB")->SetActive(true);
-            scene.GetActorByName("Cube")->SetActive(false);
+            scene.GetActorByName("MirrorB")->SetActive(false);
 
             renderer.BeginRenderPass(*colorTexture, *depthTexture);
             scene.Draw(renderer);
@@ -91,7 +91,7 @@ int main()
             // render to screen
             scene.GetActorByName("CameraA")->SetActive(true);
             scene.GetActorByName("CameraB")->SetActive(false);
-            scene.GetActorByName("Cube")->SetActive(true);
+            scene.GetActorByName("MirrorB")->SetActive(true);
 
             renderer.BeginRenderPass();
             scene.Draw(renderer);

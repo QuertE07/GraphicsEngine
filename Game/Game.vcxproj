@@ -218,11 +218,16 @@
     <None Include="..\build\Assets\materials\ground.instance.json" />
     <None Include="..\build\Assets\materials\lava.instance.json" />
     <None Include="..\build\Assets\materials\meg.instance.json" />
+    <None Include="..\build\Assets\materials\mirror-base.instance.json" />
+    <None Include="..\build\Assets\materials\mirror-frame.instance.json" />
+    <None Include="..\build\Assets\materials\mirror-holder.instance.json" />
     <None Include="..\build\Assets\materials\multi.material.json" />
     <None Include="..\build\Assets\materials\ogre.instance.json" />
     <None Include="..\build\Assets\materials\phong-default.material.json" />
     <None Include="..\build\Assets\materials\phong-normal.material.json" />
     <None Include="..\build\Assets\materials\phong.material.json" />
+    <None Include="..\build\Assets\materials\postprocess-rtt.instance.json" />
+    <None Include="..\build\Assets\materials\postprocess-rtt.material.json" />
     <None Include="..\build\Assets\materials\postprocess.instance.json" />
     <None Include="..\build\Assets\materials\postprocess.material.json" />
     <None Include="..\build\Assets\materials\reflection.instance.json" />
